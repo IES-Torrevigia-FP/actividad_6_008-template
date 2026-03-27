@@ -1,4 +1,3 @@
-
 # 🧨 Actividad 6.8 – `git reset`: deshacer cambios y reescribir historia local
 
 > En actividades anteriores has aprendido a avanzar en el historial (`commit`, `merge`, `rebase`).
@@ -27,11 +26,11 @@ Recuerda los tres “espacios” de Git:
 
 `git reset` mueve la referencia `HEAD` a otro commit y puede afectar también a staging y working directory, según el modo:
 
-| Modo | HEAD | Staging (index) | Working directory |
-|-------------------|------|-------------------------|------------------------------|
-| `--soft` | Mueve| Conserva cambios staged | Conserva archivos tal cual |
-| `--mixed` (por defecto) | Mueve| Deshace staging (pasa a unstaged) | Conserva archivos tal cual |
-| `--hard` | Mueve| Resetea index | Resetea archivos (pierdes cambios) |
+| Modo                    | HEAD  | Staging (index)                   | Working directory                  |
+| ----------------------- | ----- | --------------------------------- | ---------------------------------- |
+| `--soft`                | Mueve | Conserva cambios staged           | Conserva archivos tal cual         |
+| `--mixed` (por defecto) | Mueve | Deshace staging (pasa a unstaged) | Conserva archivos tal cual         |
+| `--hard`                | Mueve | Resetea index                     | Resetea archivos (pierdes cambios) |
 
 ---
 
@@ -66,7 +65,6 @@ Recuerda los tres “espacios” de Git:
    ```
 
 5. Añade más pasos con commits separados:
-
    - Paso 2:
 
      ```bash
@@ -193,6 +191,7 @@ Ahora queremos rehacer el commit “fix cosas” y decidir con calma qué va en 
   - Explicación breve de qué partes del historial han desaparecido temporalmente.
   - Salida de `git status` justo después de `git reset HEAD~...`.
   - Una frase comparando `--soft` y `mixed` respecto a staging y working directory.
+
 ---
 
 ## 🧩 Parte 4 – `git reset --hard`: volver atrás y descartar cambios
@@ -325,5 +324,34 @@ Tu repositorio de la Actividad 6.8 debe incluir:
 - 3 pts – Calidad de la reflexión en `reflexion-6-8.md` (comprender riesgos y buenas prácticas).
 
 **Puntuación máxima: 10 puntos.**
+
+---
+
+## 🤖 Evaluación automática y redacción de informe
+
+Esta actividad incluye una evaluación automática similar a la de la actividad anterior, adaptada a `git reset` y a sus modos `--soft`, `mixed` y `--hard`:
+
+- Workflow: `.github/workflows/evaluacion.yml`
+- Script de evaluación: `tools/evaluar_repo.py`
+- Script de redacción IA: `tools/ai_redactor.py`
+
+### ¿Qué genera?
+
+Al ejecutarse en GitHub Actions, se generan los siguientes archivos en `reportes/`:
+
+- `informe.md` (resumen técnico de evaluación)
+- `informe.json` (métricas en formato estructurado)
+- `metricas.csv` (puntuaciones por criterio)
+- `arbol.txt` (resumen del árbol del repositorio)
+
+Si hay credenciales de IA configuradas en Secrets/Variables, también se generan:
+
+- `retro.md` (retroalimentación redactada por IA)
+- `retro.docx` (versión formal en Word)
+
+### Parámetros del workflow (`workflow_dispatch`)
+
+- `min_commits` (por defecto: `6`)
+- `required_files` (por defecto: `progreso.txt,cp1-historial-inicial.txt,cp2-soft-reset.txt,cp3-mixed-reset.txt,cp4-hard-reset.txt,cp5-reset-head.txt,reflexion-6-8.md`)
 
 ---
